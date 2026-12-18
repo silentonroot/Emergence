@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it as below."
+title: "Emergence: Lean 4 formalization of integer contraction maps for holographic entropy inequalities"
+type: software
+authors:
+  - family-names: Martin
+    given-names: Terrance
+license: Apache-2.0
+repository-code: "https://github.com/silentonroot/Emergence"
+version: 0.1.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - holographic entropy cone
+  - contraction maps
+  - formal verification
