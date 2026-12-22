@@ -7,8 +7,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Universal Realization of Finitely Generated Additive Submonoids as Superbalanced Contraction Spectra
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261209-P28` Rank 1
-(**Universal Superbalanced Semigroup Realization Theorem**):
+**Universal Superbalanced Semigroup Realization Theorem**:
 
 For **every** finite tuple of integers `g : Fin r → Nat` with `r ≥ 1` and `∀ i, 2 ≤ g i`,
 let `M = ∑ i, g i` (`M ≥ 2`) and `N = 2 * M + 4` (`N + 1 = 2 * M + 5` total parties including
@@ -2609,7 +2608,7 @@ def c2spNorm {N : Nat} (x : Fin N → Bool) (i : Fin N) : Bool :=
 def c2spWt {N : Nat} (x : Fin N → Bool) : Nat :=
   (Finset.univ.filter fun i : Fin N => c2spNorm x i = true).card
 
-/-- Captain 1's 3-line closed-form scale-1 map for `C(2 S(p))`:
+/-- A 3-line closed-form scale-1 map for `C(2 S(p))`:
 `f_p(x) = max(0, |b(x)| - 2)`, `f_i(x) = 1_{b(x) == e_i}` (complemented at `i = 0` for `O`). -/
 def c2spMap {N : Nat} (x : Fin N → Bool) : Fin N ⊕ Unit → Nat
   | Sum.inr () => c2spWt x - 2

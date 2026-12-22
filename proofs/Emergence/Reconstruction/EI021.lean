@@ -19,7 +19,6 @@ namespace Emergence.Reconstruction
 
 /-!
 # EI-021 for one-interior-vertex graph models: coarse-graining, cut cancellation, final theorem.
-Formalization candidate (cycle 8, formalization worker).
 
 Self-contained: the namespace `EI021` below is a VERBATIM copy of the body of `EI021Core.lean`
 (no `.olean` is built for the core, so it cannot be imported); `EI021Model.decomp` is a verbatim copy of

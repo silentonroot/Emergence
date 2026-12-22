@@ -18,6 +18,13 @@ public import Emergence.ResidueBound
 public import Emergence.SpectrumBound
 public import Emergence.SignedStar
 public import Emergence.RelationalMaps
+public import Emergence.F7Projection
+public import Emergence.F7Packed
+public import Emergence.F7PackedGen
+public import Emergence.F7PackedSample
+public import Emergence.F7PackedTail
+public import Emergence.F7Spectrum
+public import Emergence.MonotoneRounding
 public import Emergence.OmegaStage8Slack
 public import Emergence.OmegaStage8Progression
 public import Emergence.OmegaStage8Native
@@ -146,6 +153,9 @@ public import Emergence.Phase53GlobalCompatibility
 public import Emergence.Phase54ArbitraryN
 public import Emergence.Phase55ArithmeticResidues
 public import Emergence.Compound01Recombination
+public import Emergence.Phase56LocalAffineSpectra
+public import Emergence.Phase57Line14Cert
+public import Emergence.Phase57HigherOrderCompatibility
 
 @[expose] public section
 

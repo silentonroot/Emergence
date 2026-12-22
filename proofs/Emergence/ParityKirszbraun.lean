@@ -5,8 +5,7 @@ import Mathlib.Tactic.Linarith
 
 /-! # Parity-Lattice Kirszbraun Extension for `R ≤ 2` and Unconditional Scale-1 Existence
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261209-P33` Rank 2
-(Captain 3 Proposal 1 + Independent Adversarial Audit Upgrade):
+Contents:
 
 1. **Exact 1-Point Parity-Lattice Kirszbraun Step (`r2_parity_kirszbraun_step`):**
    Given a finite nonempty subset `S : Finset (I → Bool)` and a checkerboard parity-locked
@@ -562,7 +561,7 @@ private theorem cert_of_card_one (L : I → Finset (Fin p)) (R : J → Finset (F
         exact hg'_lip x y
     }⟩
 
-/-- **Upgraded Theorem (`r2_mod2Balanced_pinLipschitz_k1`, CW33 Rank 2 + Adversarial Audit Upgrade):**
+/-- **Upgraded Theorem (`r2_mod2Balanced_pinLipschitz_k1`):**
 Every `Mod2Balanced`, pin-Lipschitz HEI `(L, R, a, b')` with `Fintype.card J ≤ 2` (arbitrary
 parties `p`, arbitrary crossing LHS `L`, arbitrary non-uniform weights `a, b'`) admits an
 unrestricted full-cube integer contraction map at ANY positive scale `k ≥ 1` — and in
@@ -701,7 +700,7 @@ theorem r2_mod2Balanced_full_cube_of_pinLipschitz
       rw [heq]; exact hg_con x y
   }⟩
 
-/-- **Exact Scale-by-Scale `X-A` Theorem (`r2_mod2Balanced_xa_iff`, Captain 3 Theorem 1.3):**
+/-- **Exact Scale-by-Scale `X-A` Theorem (`r2_mod2Balanced_xa_iff`, Theorem 1.3):**
 For every `Mod2Balanced` HEI with `Fintype.card J ≤ 2` (arbitrary parties, crossing LHS,
 non-uniform weights `a, b'`), every domain `D` containing all pins (e.g. `Weighted.realizable L`),
 and every scale `k : Nat`, a scale-`k` certificate on `D` exists iff a full-cube scale-`k`

@@ -9,9 +9,8 @@ import Mathlib.Tactic.Ring
 
 /-! # All-`R` Star-Hadamard Lift `B_R`, Zero-Trust `SymFlatTree`, and Unrestricted `F_7` `ustar` Cuts (`Emergence.SymFlatTreeAndStarHadamard`)
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261210-P37` Ranks 3 and 4 (incorporating
-all adversarial red-team corrections: NO unchecked parity-skipping in `SymFlatTree`; explicit
-`C_3`/`S_3` domain-invariance hypotheses on `F_7` symmetry-breaking cuts):
+Contents (`SymFlatTree` does no unchecked parity-skipping, and the `F_7` symmetry-breaking cuts
+take explicit `C_3`/`S_3` domain-invariance hypotheses):
 
 1. **All-`R` Star-Hadamard Lift `B_R` (`starHadamardRow`, `starHadamardMulQ`,
    `starHadamard_spans_sign_rows`, `starHadamard_integral_iff_half_DR`,

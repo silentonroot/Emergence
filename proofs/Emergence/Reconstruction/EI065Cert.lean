@@ -17,7 +17,7 @@ namespace Emergence.Reconstruction.EI065Cert
 /-!
 # EI-065: Kernel-checkable flat-DAG obstruction certificate checker over `ℝ`
 
-Ported from EI (`EI-P-026`, Verifier 16 PASS) into Project Emergence with Phase XIV & XV upgrades:
+Features:
 1. **Lifted `ℚ → ℝ` (Phase XIV):** `Realizes`, `RealizesBip`, `cut`, and `no_realization_of_accept`
    quantify over arbitrary nonnegative symmetric **real** edge weights `w : ℕ → ℕ → ℝ` and arbitrary
    positive **real** scale `t : ℝ` (`0 < t`), while keeping the executable checker purely computable

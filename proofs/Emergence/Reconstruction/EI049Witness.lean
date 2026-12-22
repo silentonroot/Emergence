@@ -17,7 +17,7 @@ public import Mathlib.Tactic.FinCases
 namespace Emergence.Reconstruction
 
 /-!
-# EI-049: explicit two-vertex witness, T = 4 terminals (cycle 12)
+# EI-049: explicit two-vertex witness, T = 4 terminals
 
 Self-contained (Mathlib imports only). Namespace `EI049Witness`. Definitions `cut`, `leg`, `cost`,
 `M`, `cost1`, `M1` are copied verbatim from `EI042Anchor.lean`.

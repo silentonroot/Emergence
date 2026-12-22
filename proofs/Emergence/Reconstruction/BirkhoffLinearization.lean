@@ -6,8 +6,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Universal Birkhoff–Linearization Theorem on Tight RT-Graph Edges
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261209-P33` Rank 1
-(Unified Pillar I — Captain 1 Proposal 2 + Captain 2 Proposal 1 + Red-Team Audit):
+Lean 4 formalization:
 
 1. **Flow-Free Positive-Edge Birkhoff Comparability (`rt_pos_edge_birkhoff_comparable`):**
    For ANY `RTGraph g`, ANY boundary region `A`, and ANY edge `e ∈ g.edges` with `0 < e.weight`

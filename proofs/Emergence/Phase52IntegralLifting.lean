@@ -23,7 +23,7 @@ Formally verifies the foundational Lean theorems of Project Emergence Phase LII:
      `L = ℤ(2,0,0) + ℤ(1,1,-1)`) proving why lattice compatibility is essential: `C ∩ L = ℕ(2,0,0)` has
      period `2`, yet `(1,1,-1) ∈ L ∩ span_ℚ C` has height `1`.
 
-2. **Section 2 — Concrete Indexed `C_3`-Equivariant `F7` Active-Height Bridge (Closing Phase LI Caveat #2):**
+2. **Section 2 — Concrete Indexed `C_3`-Equivariant `F7` Active-Height Bridge:**
    - `C3Lift`: The concrete `AddSubgroup (NativeTail.Lift (Fin 20) 24)` of `C_3`-equivariant integer lifts,
      with indexed row system `sC3` and height `hC3` (no expansion of millions of rows).
    - `c3_decode`: Exact bidirectional correspondence `k ∈ levels sC3 hC3 ↔ ∃ C : Cert ... k, C.Equivariant rot rho`.
@@ -649,7 +649,7 @@ theorem f7_c3_ref_exists_from_h4
   exact (c3_decode 12).mpr ⟨Vcert, hVeq⟩
 
 /-- **End-to-End Concrete `F7` `C_3` Active-Height Decision Theorem:**
-Closes Phase LI Wave 7 Caveat #2 completely. Given ONLY `h4` (the scale-4 full-cube witness premise)
+Given ONLY `h4` (the scale-4 full-cube witness premise)
 and ANY positive-height feasible `C_3`-equivariant reference `R : C3Lift` (e.g., `V` at scale 12 or
 `W` at scale 24), proves:
 1. Existence of exact unrestricted period `q ∈ {1, 2, 4}` and `C_3` period `qC3 = 3 * q ∈ {3, 6, 12}`

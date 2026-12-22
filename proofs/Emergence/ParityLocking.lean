@@ -6,8 +6,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Global Checkerboard Parity-Locking Normalization, Box-Corner Pinball Linearity, and Equivariance
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261209-P28` Rank 2
-(**Global Checkerboard Parity-Locking Theorem**):
+**Global Checkerboard Parity-Locking Theorem**:
 
 1. **Folded 1-Lipschitz Parity-Flipping Map `tauM` (`tauM_le`, `tauM_dist_self`,
    `tauM_parity_flip`, `tauM_lipschitz`, `tauM_not_involution_of_ge_two`):**

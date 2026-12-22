@@ -22,10 +22,9 @@ import Mathlib.Tactic.Ring
 /-! # Project Ω Stage 4 — Generative Laws, Bornological `BQEnd`, Transformation Algebra & Phase XL
 
 Machine-checked Lean 4.36 formalization (`Emergence.OmegaStage4Generative`) of four theorem groups
-from Project Ω Stage 4 and Emergence Phase XL (strictly discharging all 8 pre-promotion audit
-requirements):
+from Project Ω Stage 4 and Emergence Phase XL:
 
-1. **Section 1 — Exact Foundations of `BQEnd(G, B)` (Audit Points 3 & 4):**
+1. **Section 1 — Exact Foundations of `BQEnd(G, B)`:**
    - `GroupBornologyIdeal G` vs `CoveringGroupBornology G` (`singleton_mem`).
    - `BQMap G B` (bornologous + uniformly bounded additive defect), `BQEnd G B` with full
      `Ring (BQEnd G B)` instance.
@@ -38,7 +37,7 @@ requirements):
      exact group automorphism breaks left congruence when bornologicity is omitted.
    - `bqEnd_Z2_noncomm`: Explicit non-commutativity of `BQEnd (ℤ × ℤ) supBornZ2`.
 
-2. **Section 2 — Exact Closure-Descent Iff, `Φ ∘ T_cl = T_sub ∘ Φ` & Genuine Non-Commutation (Audit Points 1, 2, 6):**
+2. **Section 2 — Exact Closure-Descent Iff, `Φ ∘ T_cl = T_sub ∘ Φ` & Genuine Non-Commutation:**
    - `pointwise_closure_descent_iff`: Exact iff characterization of pointwise closure descent
      `∀ x₁ x₂, τX* x₁ x₂ ↔ τY* (π x₁) (π x₂)` as `(ker π ⊆ τX*) ∧ (target-edge lifting to τX*)`.
    - `edge_lifting_alone_insufficient`: Explicit 4-point counterexample `Fin 4 → Fin 3`.
@@ -49,7 +48,7 @@ requirements):
      Bool ∘ Reconstruct` on `C_4` (exact closed-set lattice `{∅, Set.univ}` of size `2` vs size `1`).
 
 3. **Section 3 — Fixed-Carrier Reconstructions on `ℤ[1/p]` (`ℝ`, `ℚ_[p]`, `ℝ × ℚ_[p]`),
-   Subgroup-Closure Sensitivity & Label-Free Dynamic Tomography (Audit Points 2, 5, 8):**
+   Subgroup-Closure Sensitivity & Label-Free Dynamic Tomography:**
    - Classical Schanuel / A'Campo / Arthan: `bqEnd_Z_fin_ringEquiv_real : Nonempty (BQEnd ℤ (finBorn ℤ) ≃+* ℝ)`.
    - Classical Hermans (Leiden) / Kionke `p`-adic and S-arithmetic quasi-endomorphism reconstructions
      unified on the fixed carrier `ZInvP p` (`ℤ[1/p]`) with covering bornologies `archBorn p`,
@@ -353,7 +352,7 @@ theorem natCast_eq_mk_nsmulMap {G : Type*} [AddCommGroup G] (B : GroupBornologyI
       change (k • x + x) - (k + 1) • x ∈ ({0} : Set G)
       rw [succ_nsmul]; simp⟩
 
-/-- **Stage 4 Theorem 1.2 (Audit Point 4 — Exact Characteristic Criterion):**
+/-- **Stage 4 Theorem 1.2 (Exact Characteristic Criterion):**
     For EVERY `GroupBornologyIdeal G` and EVERY `n : ℕ`, `(n : BQEnd G B) = 0 ↔ n • G ∈ B`. -/
 theorem bqEnd_natCast_eq_zero_iff {G : Type*} [AddCommGroup G] (B : GroupBornologyIdeal G) (n : ℕ) :
     (n : BQEnd G B) = 0 ↔ Set.range (fun x : G => n • x) ∈ B.sets := by
@@ -385,7 +384,7 @@ theorem bqEnd_subsingleton_iff {G : Type*} [AddCommGroup G] (B : GroupBornologyI
 
 end BQEnd
 
-/-- **Stage 4 Theorem 1.3 (Audit Point 4 — Torsion-Free Group With Covering Bornology of Exact Prime Characteristic `p`):**
+/-- **Stage 4 Theorem 1.3 (Torsion-Free Group With Covering Bornology of Exact Prime Characteristic `p`):**
     On the torsion-free abelian group `G = ℕ →₀ ℤ`, for every prime `p`, the covering group bornology
     `B = {S | ∃ F : Finset G, S ⊆ p • G + F}` produces a nontrivial `BQEnd G B` with `(p : BQEnd) = 0`
     and `(k : BQEnd) ≠ 0` for all `0 < k < p`. -/
@@ -561,7 +560,7 @@ end BornologicalFoundations
 
 section ClosureAndDescent
 
-/-- **Stage 4 Theorem 2.1 (Audit Point 1 — Exact Necessary-and-Sufficient Pointwise Closure Descent):**
+/-- **Stage 4 Theorem 2.1 (Exact Necessary-and-Sufficient Pointwise Closure Descent):**
     For a surjective tolerance-preserving map `π : (X, τX) → (Y, τY)`, pointwise descent
     `∀ x₁ x₂, τX* x₁ x₂ ↔ τY* (π x₁) (π x₂)` holds IF AND ONLY IF both:
     (1) `ker π ⊆ τX*` (every fiber is `τX*`-connected), AND
@@ -598,7 +597,7 @@ theorem pointwise_closure_descent_iff {X Y : Type*}
             (Relation.ReflTransGen.trans huv (hker v b (hv.trans hb.symm)))
       exact hgen (π x₁) (π x₂) hy x₁ x₂ rfl rfl
 
-/-- **Audit Point 1 Counterexample:** Individual target-edge lifting alone is strictly insufficient
+/-- **Counterexample:** Individual target-edge lifting alone is strictly insufficient
     for closure descent: `X = Fin 4`, `Y = Fin 3`, `τX = {(0,1),(2,3)}^{rs}`, `π = [0,1,1,2]`,
     `τY = {(0,1),(1,2)}^{rs}` lifts every `τY`-edge directly to `τX`, yet `τY* 0 2` while `¬ τX* 0 3`. -/
 theorem edge_lifting_alone_insufficient :
@@ -852,7 +851,7 @@ def subgroupClosure {G : Type*} [AddCommGroup G] (B : GroupBornologyIdeal G) :
       exact add_mem (AddSubgroup.closure_mono Set.subset_union_left (hS1 ha))
         (AddSubgroup.closure_mono Set.subset_union_right (hS2 hb))⟩
 
-/-- **Stage 4 Theorem 2.2 (Audit Point 6 — Exact Correspondence `Φ ∘ T_cl = T_sub ∘ Φ`):**
+/-- **Stage 4 Theorem 2.2 (Exact Correspondence `Φ ∘ T_cl = T_sub ∘ Φ`):**
     For EVERY directed family `T` of translation-invariant tolerances on EVERY abelian group `G`,
     `tolBornology (directedTolClosure T) = subgroupClosure (tolBornology T)`. -/
 theorem tolBornology_closure_comm {G : Type*} [AddCommGroup G] (T : DirectedTransTol G) :
@@ -884,7 +883,7 @@ theorem tolBornology_closure_comm {G : Type*} [AddCommGroup G] (T : DirectedTran
     rw [← tolNbhd_closure_eq T i] at hx_cl
     exact ⟨⟨0, x⟩, ⟨rfl, hx_cl⟩, zero_add x⟩
 
-/-- **Stage 4 Theorem 2.3 (Audit Point 2 — Genuine Non-Commutation on `C_4`):**
+/-- **Stage 4 Theorem 2.3 (Genuine Non-Commutation on `C_4`):**
     On the 4-cycle tolerance graph `C_4`, both compositions `Reconstruct ∘ T_cl` (ortholattice of
     `T_cl(C_4)`) and `Bool ∘ Reconstruct` (universal distributive quotient of `L(C_4) = MO_2`) are
     explicitly defined: `|L(T_cl(C_4))| = 2` (nontrivial Boolean algebra `B_1`), whereas EVERY
@@ -1939,7 +1938,7 @@ private theorem padicFracMap (p : ℕ) [hp : Fact p.Prime] (α : ℚ_[p]) :
         _ = (p : ℝ) ^ K := one_mul _
   exact ⟨K, g, hrange, hdef, hborn, happrox⟩
 
-/-- **Stage 4 Theorem 3.2 (Fixed-Carrier `p`-Adic Reconstruction — Audit Point 8; cf. Hermans / Kionke):**
+/-- **Stage 4 Theorem 3.2 (Fixed-Carrier `p`-Adic Reconstruction; cf. Hermans / Kionke):**
     For every prime `p`, `BQEnd (ZInvP p) (padicBorn p) ≃+* ℚ_[p]`, machine-verifying the
     `p`-adic quasi-endomorphism construction (following T. D. J. Hermans and S. Kionke) on the
     exact same fixed additive carrier `ZInvP p` as `bqEnd_ZInvP_arch_ringEquiv_real`. -/
@@ -2147,7 +2146,7 @@ theorem bqEnd_ZInvP_padic_ringEquiv_Qp (p : ℕ) [hp : Fact p.Prime] :
       map_add' := hΨ_add }
   exact ⟨RingEquiv.ofBijective Ψhom ⟨hΨ_inj, hΨ_surj⟩⟩
 
-/-- **Stage 4 Theorem 3.3 (Fixed-Carrier Mixed-Place S-Arithmetic Reconstruction — Audit Point 8; cf. Hermans / Kionke):**
+/-- **Stage 4 Theorem 3.3 (Fixed-Carrier Mixed-Place S-Arithmetic Reconstruction; cf. Hermans / Kionke):**
     On the EXACT SAME additive group `ZInvP p`, equipping it with `finBorn (ZInvP p)` (whose bounded
     sets are `(archBorn p).sets ∩ (padicBorn p).sets` by `finBorn_ZInvP_eq_inter`) reconstructs the
     S-arithmetic adelic product `BQEnd (ZInvP p) (finBorn (ZInvP p)) ≃+* ℝ × ℚ_[p]` (extending
@@ -2458,7 +2457,7 @@ theorem bqEnd_ZInvP_fin_ringEquiv_prod (p : ℕ) [hp : Fact p.Prime] :
       rw [map_add, hfLam_padic, hgα_padic, zero_add, RingEquiv.apply_symm_apply]
   exact ⟨RingEquiv.ofBijective Φ ⟨hΦ_inj, hΦ_surj⟩⟩
 
-/-- **Stage 4 Theorem 3.4 (Fixed-Carrier Subgroup-Closure Transformation Sensitivity — Audit Point 2):**
+/-- **Stage 4 Theorem 3.4 (Fixed-Carrier Subgroup-Closure Transformation Sensitivity):**
     On the fixed additive group `ZInvP p` (for any prime `p`):
     (1) `subgroupClosure (padicBorn p) = padicBorn p` (fixed point: `ℚ_[p]` survives intact),
     (2) `subgroupClosure (archBorn p) = topBorn (ZInvP p)` (collapses: `ℝ` annihilated to zero ring `Subsingleton`),
@@ -2541,7 +2540,7 @@ private theorem isCharZeroField_of_ringEquiv {R F : Type*} [Ring R] [Field F] [C
     simp only [map_natCast, map_zero] at this
     exact (Nat.cast_ne_zero.mpr (ne_of_gt hn)) this
 
-/-- **Stage 4 Theorem 3.5 (Audit Point 5 — Label-Free Dynamic Tomography):**
+/-- **Stage 4 Theorem 3.5 (Label-Free Dynamic Tomography):**
     On the fixed additive group `ZInvP p`, BOTH `BQEnd (ZInvP p) (archBorn p)` and
     `BQEnd (ZInvP p) (padicBorn p)` satisfy `IsCharZeroField` statically, YET after applying
     `subgroupClosure`, the first collapses to `Subsingleton` (`¬ IsCharZeroField`) while the

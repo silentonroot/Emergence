@@ -17,7 +17,7 @@ public import Mathlib.Tactic.FinCases
 namespace Emergence.Reconstruction
 
 /-!
-# EI-042A: anchoring reduction for two-interior-vertex graph models (cycle 11)
+# EI-042A: anchoring reduction for two-interior-vertex graph models
 
 Self-contained (Mathlib imports only). Namespace `EI042Anchor`.
 

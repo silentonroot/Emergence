@@ -43,12 +43,12 @@ Formally verifies the core cross-phase synthesis theorems of Project Emergence P
 5. **Simultaneous Rigidity Optimization (`B5`):**
    - `joint_sum_slack_zero_iff_all_tight` and `joint_min_slack_pos_of_each_pos`.
 
-6. **Full Finite Polyhedral Linearized Tangent-Cone Equivalence (`B6` — Closing Phase L Wave 7 Caveat #1):**
+6. **Full Finite Polyhedral Linearized Tangent-Cone Equivalence (`B6`):**
    - `polyhedral_linearized_tangent_cone_iff`: Non-tautological finite-min step-size proof that on any
      finite polyhedron `{x | ∀ i : Fin M, a i x ≤ b i}` containing `U`,
      `(∃ V ∈ P, c V < c U) ↔ (∃ D, (∀ i, a i U = b i → a i D ≤ 0) ∧ c D < 0)`.
 
-7. **Full Weighted 4-Cube `{0,1}^4` Integer-Specific Rigidity Separation (`C5` — Closing Phase L Wave 7 Caveat #4):**
+7. **Full Weighted 4-Cube `{0,1}^4` Integer-Specific Rigidity Separation (`C5`):**
    - `full_hypercube4_scale1_tight_scale2_slack`: Exact Lean proof on the full weighted 4-cube
      `{0,1}^4` (`α = (1,1,1,2)`, `β = (1,1)`) that edge `(0000, 0001)` is universally tight at `k = 1`
      yet admits an explicit full-cube contraction at `k = 2` with strict slack `2 < 4`!
@@ -347,7 +347,7 @@ end SimultaneousRigidity
 
 section PolyhedralTangentCone
 
-/-- **Theorem B6 (Full Finite Polyhedral Linearized Tangent-Cone Equivalence — Closing Wave 7 Caveat #1):**
+/-- **Theorem B6 (Full Finite Polyhedral Linearized Tangent-Cone Equivalence):**
 Let `P = {x : Fin N → ℝ | ∀ i : Fin M, a i x ≤ b i}` be a finite polyhedron defined by linear
 functionals `a i : (Fin N → ℝ) →ₗ[ℝ] ℝ`, let `U ∈ P`, and let `c : (Fin N → ℝ) →ₗ[ℝ] ℝ` be a linear
 objective. Then there exists `V ∈ P` with `c V < c U` **if and only if** there exists an infinitesimal
@@ -428,7 +428,7 @@ def IsHC4Contraction (k : ℕ) (f : (Fin 4 → Bool) → ℤ × ℤ) : Prop :=
   (∀ w, 0 ≤ (f w).1 ∧ (f w).1 ≤ (k : ℤ) ∧ 0 ≤ (f w).2 ∧ (f w).2 ≤ (k : ℤ)) ∧
   (∀ u v, z2Dist (f u) (f v) ≤ (k : ℤ) * (hc4Dist u v : ℤ))
 
-/-- **Theorem C5 (Full Weighted 4-Cube `{0,1}^4` Integer-Specific Rigidity Separation — Closing Wave 7 Caveat #4):**
+/-- **Theorem C5 (Full Weighted 4-Cube `{0,1}^4` Integer-Specific Rigidity Separation):**
 On the FULL weighted 4-cube `{0,1}^4` (`α = (1,1,1,2)`, 16 words, 32 edges, genuine Boolean-cube
 metric!), the single hypercube edge `e* = (h0, p3) = (0000, 0001)` (weight `2`):
 1. Is feasible at `k = 1` on ALL 16 words of `{0,1}^4`,

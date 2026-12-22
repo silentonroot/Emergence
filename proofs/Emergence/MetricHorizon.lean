@@ -5,8 +5,7 @@ import Mathlib.Tactic.Linarith
 
 /-! # Metric Violation Graph Necessity & Cubical 2-Face Slack-Exclusion Curvature
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261209-P33` Rank 3
-(Captain 1 Proposal 1 Theorems 1.1 & 1.2):
+Contents:
 
 1. **Cubical 2-Face Slack-Exclusion Law (`cubical_2face_slack_exclusion`):**
    On any weighted hypercube `{0,1}^I` with map `f : (I → Bool) → J → Nat`, for any vertex `u`

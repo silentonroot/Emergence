@@ -1,6 +1,6 @@
 # Audited declarations
 
-`proofs/Audit.lean` runs `#print axioms` on each of the **1133** declarations below. `verify.sh` fails if any of them depends on an axiom outside `propext`, `Classical.choice`, `Quot.sound`. The list is grouped by namespace, which usually matches the module. It is generated from `Audit.lean`; do not edit it by hand.
+`proofs/Audit.lean` runs `#print axioms` on each of the **1214** declarations below. `verify.sh` fails if any of them depends on an axiom outside `propext`, `Classical.choice`, `Quot.sound`. The list is grouped by namespace, which usually matches the module. It is generated from `Audit.lean`; do not edit it by hand.
 
 ## `(other)` (1)
 
@@ -396,6 +396,44 @@
 - `Emergence.F7CoupledParity.f7_coupled_control_398336_unconditional`
 - `Emergence.F7CoupledParity.f7_coupled_control_neg65537_safe`
 
+## `Emergence.F7Packed` (20)
+
+- `Emergence.F7Packed.lane_pack`
+- `Emergence.F7Packed.clean_eq`
+- `Emergence.F7Packed.absDiff_eq`
+- `Emergence.F7Packed.cost_eq`
+- `Emergence.F7Packed.flags_eq`
+- `Emergence.F7Packed.passes_sound`
+- `Emergence.F7Packed.selected_sound`
+- `Emergence.F7Packed.shift_decode`
+- `Emergence.F7Packed.box_sound`
+- `Emergence.F7Packed.Layout.cert`
+- `Emergence.F7Packed.Sample.edges`
+- `Emergence.F7Packed.Sample.bounds`
+- `Emergence.F7Packed.threshold_eq`
+- `Emergence.F7Packed.common_divisor`
+- `Emergence.F7Packed.window`
+- `Emergence.F7Packed.tail`
+- `Emergence.F7Packed.thresholdCompact_eq`
+- `Emergence.F7Packed.common_divisor_compact`
+- `Emergence.F7Packed.window_compact`
+- `Emergence.F7Packed.tail_compact`
+
+## `Emergence.F7PackedGen` (5)
+
+- `Emergence.F7PackedGen.passes_sound`
+- `Emergence.F7PackedGen.selected_sound`
+- `Emergence.F7PackedGen.box_sound`
+- `Emergence.F7PackedGen.internalMaskFast_eq`
+- `Emergence.F7PackedGen.cubeCert`
+
+## `Emergence.F7Projection` (4)
+
+- `Emergence.F7Projection.cancellation`
+- `Emergence.F7Projection.even_of_vanishing`
+- `Emergence.F7Projection.odd_of_span`
+- `Emergence.F7Projection.projected_veto`
+
 ## `Emergence.F7ShrunkBall` (10)
 
 - `Emergence.F7ShrunkBall.rayLowerBound_le`
@@ -408,6 +446,23 @@
 - `Emergence.F7ShrunkBall.f7_control_ext1035_forced`
 - `Emergence.F7ShrunkBall.f7_control_tail3086_forced`
 - `Emergence.F7ShrunkBall.f7_control_neg65537_safe`
+
+## `Emergence.F7Spectrum` (14)
+
+- `Emergence.F7Spectrum.periods`
+- `Emergence.F7Spectrum.coupled_of_one`
+- `Emergence.F7Spectrum.no_one`
+- `Emergence.F7Spectrum.from_two`
+- `Emergence.F7Spectrum.tail_of_coupled`
+- `Emergence.F7Spectrum.from_six`
+- `Emergence.F7Spectrum.from_three`
+- `Emergence.F7Spectrum.apery`
+- `Emergence.F7Spectrum.bounds`
+- `Emergence.F7Spectrum.progression`
+- `Emergence.F7Spectrum.membership`
+- `Emergence.F7Spectrum.conductor_iff`
+- `Emergence.F7Spectrum.minimum_spec`
+- `Emergence.F7Spectrum.eventual_subgroups`
 
 ## `Emergence.Fractional` (4)
 
@@ -534,6 +589,17 @@
 - `Emergence.Minor.vertex`
 - `Emergence.Minor.denom`
 - `Emergence.Minor.strict`
+
+## `Emergence.MonotoneRounding` (8)
+
+- `Emergence.MonotoneRounding.nearestRounding_shift_iff`
+- `Emergence.MonotoneRounding.cert_rounding_shift`
+- `Emergence.MonotoneRounding.edgeExcess_nonincreasing`
+- `Emergence.MonotoneRounding.edgeExcess_ge_asympIntercept`
+- `Emergence.MonotoneRounding.edgeExcess_permanent`
+- `Emergence.MonotoneRounding.counterexample_positive_slack`
+- `Emergence.MonotoneRounding.counterexample_nonpositive_intercept`
+- `Emergence.MonotoneRounding.f7_submillion_conductor`
 
 ## `Emergence.NativeActive` (2)
 
@@ -862,6 +928,45 @@
 - `Emergence.Phase55ArithmeticResidues.tree_gluing_modular_separator_obstruction`
 - `Emergence.Phase55ArithmeticResidues.syn_two_region_local_k1_global_k2`
 - `Emergence.Phase55ArithmeticResidues.syn_l1_contraction_local_k1_global_k2`
+
+## `Emergence.Phase56LocalAffineSpectra` (13)
+
+- `Emergence.Phase56LocalAffineSpectra.exists_finset_gcd_of_nonempty_pos`
+- `Emergence.Phase56LocalAffineSpectra.subsemigroup_eventually_all_multiples_of_gcd`
+- `Emergence.Phase56LocalAffineSpectra.subadditive_deficit_eventually_periodic_of_mem_Sopt`
+- `Emergence.Phase56LocalAffineSpectra.marked_deficit_sharp_period_iff_gcd_dvd`
+- `Emergence.Phase56LocalAffineSpectra.weightedEdgeDist_add_le`
+- `Emergence.Phase56LocalAffineSpectra.missing_scale_period_shrinkage_pinnedSystem`
+- `Emergence.Phase56LocalAffineSpectra.minimal_scale2_joint_collapse_V7_R2`
+- `Emergence.Phase56LocalAffineSpectra.implicitEq_reference_invariant`
+- `Emergence.Phase56LocalAffineSpectra.active_dir_nonempty_iff_mem_height_image`
+- `Emergence.Phase56LocalAffineSpectra.dual_divisibility_cert_sound`
+- `Emergence.Phase56LocalAffineSpectra.uf_zero_obstruction_barrier`
+- `Emergence.Phase56LocalAffineSpectra.d56_08_integer_dual_D1_insufficient`
+- `Emergence.Phase56LocalAffineSpectra.f7_c3_subsystem_divisibility_period_bridge`
+
+## `Emergence.Phase57HigherOrderCompatibility` (16)
+
+- `Emergence.Phase57HigherOrderCompatibility.marked_complex_downward_closed`
+- `Emergence.Phase57HigherOrderCompatibility.marked_complex_cross_scale_inter`
+- `Emergence.Phase57HigherOrderCompatibility.collapseSpec_gcd_dvd_of_subset`
+- `Emergence.Phase57HigherOrderCompatibility.marked_complex_sharp_period_iff_lcm_dvd`
+- `Emergence.Phase57HigherOrderCompatibility.marked_complex_lcm_eq_lcm_maximal`
+- `Emergence.Phase57HigherOrderCompatibility.star_family_P_full_collapse_iff_even`
+- `Emergence.Phase57HigherOrderCompatibility.star_family_proper_subset_all_scales`
+- `Emergence.Phase57HigherOrderCompatibility.star_family_P_prime_full_collapse_all_scales`
+- `Emergence.Phase57HigherOrderCompatibility.odd_cyclic_I2k1_universal_edge_isometry`
+- `Emergence.Phase57HigherOrderCompatibility.i5_edge_isometric_nonunique_witness`
+- `Emergence.Phase57HigherOrderCompatibility.cube_edge_displacement_zero_curl_iff_potential`
+- `Emergence.Phase57HigherOrderCompatibility.punctured_q3_zero_curl_nonintegrable`
+- `Emergence.Phase57HigherOrderCompatibility.universal_edge_isometry_dual_sound`
+- `Emergence.Phase57HigherOrderCompatibility.hypercube_even_pins_minus_one_d_ge_4_unique_id`
+- `Emergence.Phase57HigherOrderCompatibility.hypercube_even_pins_minus_one_d_ge_4_full_cube_unique_and_isometric`
+- `Emergence.Phase57HigherOrderCompatibility.n6_line14_complete_facet_certificate`
+
+## `Emergence.Phase57Line14Cert` (1)
+
+- `Emergence.Phase57Line14Cert.n6_line14_facet_63_linearIndependent_and_saturated`
 
 ## `Emergence.Profile` (10)
 

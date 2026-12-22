@@ -7,8 +7,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Exact Almost-Submodular Binary Fusion via Vertex-Cover Conditioning (`Emergence.ExactBinaryFusion`)
 
-Machine-checked Lean 4 formalization of the exact binary fusion conditioning theorem used in
-Phase XXXI (`f7_qpbo_branch.c`) and Emergence Intelligence Cycle 23 (`ei/exact_fusion.py`).
+Lean 4 formalization of the exact binary fusion conditioning theorem.
 
 ## Scope & Literature Separation
 Conditioning on a vertex cover `C` of the non-submodular (supermodular) edges of a quadratic

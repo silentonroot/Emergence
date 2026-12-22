@@ -26,7 +26,7 @@ public import Mathlib.Data.Fintype.Card
 namespace Emergence.Reconstruction
 
 /-!
-# EI-029 hierarchy: r(k, T) = T for every k ≥ 2, T ≥ 3 (cycle 10, P6, formalization worker)
+# EI-029 hierarchy: r(k, T) = T for every k ≥ 2, T ≥ 3
 
 Self-contained. Namespace `EI029` below is a VERBATIM copy of `EI029.lean` (sha256 40adf1cc…, job formal9-8),
 lines 79–936 (its module docstring is replaced by this header; nothing in it is re-proved or changed).
@@ -681,7 +681,7 @@ theorem pert_nonneg (hb : 0 ≤ b + μ) (hu : ∀ t, t ≠ h → t ≠ g → 0 �
 
 end Instance
 
-/-! ## Negative controls (concrete counterexamples, verifier 8) -/
+/-! ## Negative controls (concrete counterexamples) -/
 
 section Controls
 
@@ -938,7 +938,7 @@ end Controls
 
 end EI029
 
-/-! # New material (cycle 10): k-vertex models, arity, hierarchy -/
+/-! # k-vertex models, arity, hierarchy -/
 
 namespace EI029H
 

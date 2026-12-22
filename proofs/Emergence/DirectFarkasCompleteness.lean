@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Hypercube-Subgraph Sufficiency, Rational Completeness, Eventual-Integer `X-A`, and Affine-Hull Period Theory
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261209-P28` Rank 5
+Lean 4 formalization.
 (**Direct-Farkas Rational Completeness & Ehrhart Affine-Hull Period Theory**).
 
 ## Explicit Credit & Delta vs. Previously Verified Modules

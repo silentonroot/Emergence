@@ -19,7 +19,7 @@ public import Mathlib.Tactic.FinCases
 namespace Emergence.Reconstruction
 
 /-!
-# EI-055: soundness of the disjunctive-Farkas certificate checker (cycle 14)
+# EI-055: soundness of the disjunctive-Farkas certificate checker
 
 Self-contained (Mathlib imports only). Namespace `EI055CheckerSound`. Abstract: no certificate data.
 

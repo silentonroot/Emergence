@@ -1593,7 +1593,7 @@ lemma l1_tri9 (u v w : Fin 9 → ℤ) :
   have := abs_add_le (u j - v j) (v j - w j)
   simpa [sub_add_sub_cancel] using this
 
-/-! ### Formal Soundness Bridges (`REV-55-01` Closed) -/
+/-! ### Formal Soundness Bridges -/
 
 /-- Exact equivalence between `List.foldl` sum over `List.finRange M` and `Finset.sum` over `Fin M`. -/
 lemma foldl_add_finRange {M : ℕ} (g : Fin M → ℕ) :
@@ -1964,7 +1964,7 @@ def n6Line14Cert : Counts.Cert n6L n6R (fun _ => 1) (fun _ => 1) (fun _ => True)
         (fun (j : Fin 9) => ((n6F1Mask (packWord7 v).1) >>> j.1) &&& 1)
       omega
 
-/-- **Formal RT Graph Holographic Validity of `HEIvectors.txt` Line 14 (`REV-55-01` Closed):**
+/-- **Formal RT Graph Holographic Validity of `HEIvectors.txt` Line 14:**
 For EVERY 7-party (6 parties `A..F` + purifier `O`) holographic RT graph `g : RTGraph 7 t b`,
 `∑ j : Fin 9, g.entropy (n6R j) ≤ ∑ i : Fin 7, g.entropy (n6L i)`. -/
 theorem n6_line14_rt_graph_valid {t b : ℕ} (g : RTGraph 7 t b) :
@@ -2092,7 +2092,7 @@ theorem n6_line14_superbalanced_fh02_witness :
       Finset.sum_nonneg fun j _ => abs_nonneg _
     omega
 
-/-- **Complete Bridged `N = 6` Superbalanced `FH-02` Theorem (`REV-55-01` Fully Closed):**
+/-- **Complete Bridged `N = 6` Superbalanced `FH-02` Theorem:**
 Proves ALL mathematical `Prop`s directly in Lean 4 without any unbridged Boolean-checker gap:
 1. Exact 21/21 Bell-pair superbalance on `n6PinLHS` / `n6PinRHS`,
 2. `IsN6Line14Contraction 1 n6F1` (nonempty integer scale-1 fiber `P_{Z,1}`),
@@ -2133,7 +2133,7 @@ Combines `Phase54ArbitraryN.tree_gluing_arbitrary_tree` with modular separator p
    solution exists (even when every individual region `F i` is nonempty!).
 2. *(Abstract Witness `syn_two_region_local_k1_global_k2`)* Minimal 3-vertex scalar set-system
    instantiation of `tree_gluing_modular_separator_obstruction` + `tree_gluing_arbitrary_tree`.
-3. *(Concrete `[0, s] × [0, s]` `ℓ₁`-Contraction Witness `syn_l1_contraction_local_k1_global_k2`, `REV-55-02` Closed)*
+3. *(Concrete `[0, s] × [0, s]` `ℓ₁`-Contraction Witness `syn_l1_contraction_local_k1_global_k2`)*
    Genuine 5-vertex, 2-coordinate `ℓ₁`-contraction 2-region system (`R0 = {p00, p11, v}`,
    `R1 = {p10, p01, v}`): both regions admit scale-1 `ℓ₁`-contractions, their mod-2 coordinate-sum
    separator projections `{1}` and `{0}` are disjoint (forbidding any global scale-1 contraction),
@@ -2196,7 +2196,7 @@ theorem syn_two_region_local_k1_global_k2 :
     refine ⟨g, fun i => ⟨f2loc i, ?_, hg i⟩⟩
     fin_cases i <;> simp [F2, f2loc]
 
-/-- **Concrete `[0, s] × [0, s]` `ℓ₁`-Contraction Two-Region Synthesis Theorem (`REV-55-02` Closed):**
+/-- **Concrete `[0, s] × [0, s]` `ℓ₁`-Contraction Two-Region Synthesis Theorem:**
 On 5 vertices `Fin 5` (`0 = p_{00}`, `1 = p_{11}`, `2 = p_{10}`, `3 = p_{01}`, `4 = v` shared separator)
 with box `[0, s] × [0, s]` and 2-region cover `R 0 = {0, 1, 4}`, `R 1 = {2, 3, 4}`:
 - Region `0` enforces pins `f 0 = (0, 0)`, `f 1 = (s, s)` and `ℓ₁`-contraction edges `d₁(f 0, f 4) ≤ s`, `d₁(f 1, f 4) ≤ s`,

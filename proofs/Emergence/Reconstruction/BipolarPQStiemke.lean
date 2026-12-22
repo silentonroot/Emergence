@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Bipolar Min–Max Cut Lattice, Signed-Ideal Birkhoff–PQ–Stiemke Non-Uniqueness, and Complementary-Slackness Freezing
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261209-P28` Ranks 3 & 4:
+Contents:
 
 1. **Bipolar Min–Max Cut Lattice & Sound Propagation Laws (`RTGraph`):**
    - `rt_cut_submod_eq` / `rt_cut_submod`: Exact submodularity defect for `RTGraph` cuts equals

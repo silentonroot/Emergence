@@ -539,7 +539,7 @@ lemma interval_4_5_iff_semigroup (k : ℕ) :
   · rintro ⟨a, b, rfl⟩
     exact ⟨(a + b : ℕ), by push_cast; omega, by push_cast; omega⟩
 
-/-- **Main Wave 4 Inverse-Spectrum Theorem (Realized Unrestricted `⟨4, 5⟩`):**
+/-- **Main Inverse-Spectrum Theorem (Realized Unrestricted `⟨4, 5⟩`):**
 The explicit 21-vertex, 10-coordinate unrestricted contraction instance `Feasible45` has
 exact integer scale spectrum equal to the non-principal additive semigroup `⟨4, 5⟩`
 (`q = 1`, `k_min = 4`, gaps `{1,2,3,6,7,11}`, complete tail `k ≥ 12`). -/

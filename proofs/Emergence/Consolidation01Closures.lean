@@ -4,12 +4,11 @@ public import Emergence.Phase52IntegralLifting
 public import Emergence.ActiveEdges
 public import Emergence.Graph
 
-/-! # Consolidation 01: Formal Closure of Phase LII Reviewer Gaps (`REV-N1`, `REV-M1`, `REV-M2`)
+/-! # Consolidation 01: strengthened forms of three Phase LII theorems
 
-Preserves all prior `Emergence.Phase52IntegralLifting` declarations untouched while closing all
-three formalization gaps flagged in the Phase LII Wave 7 adversarial review:
+Strengthens three theorems of `Emergence.Phase52IntegralLifting`, whose declarations are unchanged:
 
-1. **Section 1 (`REV-N1` — Single-Bit Native Edge Correspondence for `F7` `C_3` `Active.dir`):**
+1. **Section 1 (Single-Bit Native Edge Correspondence for `F7` `C_3` `Active.dir`):**
    - `c3_active_dir_iff_single_bit_edges`: Proves that for any feasible `C_3`-equivariant
      reference `R : C3Lift`, `Active.dir sC3 R z` (quantified over all `2^20 × 2^20 × 2^24`
      all-pairs sign rows) holds if and only if `z` satisfies the explicit single-bit native cube
@@ -18,13 +17,13 @@ three formalization gaps flagged in the Phase LII Wave 7 adversarial review:
      `f7_c3_active_height_end_to_end`, leaving `h4 : Nonempty (Cert F7.L F7.R F7.alpha F7.beta F7.Full 4)`
      as the sole external computational premise.
 
-2. **Section 2 (`REV-M1` — Complete `S_3` Group Laws, Strict Metric Positivity & Zero Size-2 Orbits for `FH-01`):**
+2. **Section 2 (Complete `S_3` Group Laws, Strict Metric Positivity & Zero Size-2 Orbits for `FH-01`):**
    - `fh01_torsion_free_s3_global_obstruction_complete`: Compatible strengthened theorem adding
      strict positivity, explicit `S_3` group laws (`ρ³ = id`, `τ² = id`, `τ ∘ ρ ∘ τ = ρ²`) and
      faithfulness on both `Fin 8` and `Fin 6`, pin-set/pin-value equivariance, and explicit
      absence of size-2 orbits on vertices, coordinates, and vertex-coordinate pairs.
 
-3. **Section 3 (`REV-M2` — Exact 8-Vertex `G_{R5}` RT Min-Cut, Ray 9 Match, `HEC ⊆ SAC`, and Full `SAC_7`/`HEC_7` Extremality):**
+3. **Section 3 (Exact 8-Vertex `G_{R5}` RT Min-Cut, Ray 9 Match, `HEC ⊆ SAC`, and Full `SAC_7`/`HEC_7` Extremality):**
    - `graph_entropy_satisfies_purified_sa`: Proves every `Graph p t b ℕ` entropy vector satisfies
      `SatisfiesPurifiedSA` (embedding `HEC_m ⊆ SAC_m`).
    - `r5Graph5` & `r5Graph7`: The exact 8-vertex, 2-bulk-vertex RT graph `G_{R5}` in 5-party and
@@ -43,7 +42,7 @@ open Emergence.Counts Emergence.Weighted Emergence.NativeTail Emergence.NativeMi
 open Emergence.Slack Emergence.Active Emergence.ActiveEdges
 open Emergence.Phase52IntegralLifting
 
-/-! ## Section 1 (`REV-N1`): Single-Bit Native Edge Correspondence for `F7` `C_3` `Active.dir` -/
+/-! ## Section 1: Single-Bit Native Edge Correspondence for `F7` `C_3` `Active.dir` -/
 
 section SingleBitC3ActiveDir
 
@@ -108,7 +107,7 @@ def IsSingleBitC3ActiveDir (R z : C3Lift) : Prop :=
       ActiveEdges.slope (R.val.2 (flipBit x i) j - R.val.2 x j)
         (z.val.2 (flipBit x i) j - z.val.2 x j)) ≤ (F7.alpha i : ℤ) * z.val.1)
 
-/-- **Theorem (`REV-N1` — Exact All-Pairs ↔ Single-Bit Native Edge Correspondence on `C3Lift`):**
+/-- **Theorem (Exact All-Pairs ↔ Single-Bit Native Edge Correspondence on `C3Lift`):**
 For any feasible `C_3`-equivariant `F7` reference `R : C3Lift` and any integer direction `z : C3Lift`,
 the full all-pairs sign-row condition `Active.dir sC3 R z` holds if and only if the explicit
 single-bit native edge, pin, box, and height system `IsSingleBitC3ActiveDir R z` holds. -/
@@ -209,7 +208,7 @@ theorem c3_active_dir_iff_single_bit_edges (R z : C3Lift) (hR : feasible sC3 R) 
         rw [distance_flipBit x.val i]
         exact hedge x.val i
 
-/-- **End-to-End Single-Bit Concrete `F7` `C_3` Active-Height Decision Theorem (`REV-N1` Closed):**
+/-- **End-to-End Single-Bit Concrete `F7` `C_3` Active-Height Decision Theorem:**
 Reduces the unrestricted full-cube `F7` period `q ∈ {1, 2, 4}` and minimum scale `k_min = 4`
 criterion directly to the explicit single-bit native edge system `IsSingleBitC3ActiveDir R z`
 for ANY positive-height feasible `C_3`-equivariant reference `R : C3Lift`.
@@ -241,7 +240,7 @@ theorem f7_c3_single_bit_active_height_end_to_end
 
 end SingleBitC3ActiveDir
 
-/-! ## Section 2 (`REV-M1`): Complete `S_3` Group Laws, Metric Positivity & Zero Size-2 Orbits for `FH-01` -/
+/-! ## Section 2: Complete `S_3` Group Laws, Metric Positivity & Zero Size-2 Orbits for `FH-01` -/
 
 section FH01Complete
 
@@ -264,7 +263,7 @@ def fh01PairOrbit (p : Fin 8 × Fin 6) : Finset (Fin 8 × Fin 6) :=
    (fh01TauV (fh01RhoV p.1), fh01TauC (fh01RhoC p.2)),
    (fh01TauV (fh01RhoV (fh01RhoV p.1)), fh01TauC (fh01RhoC (fh01RhoC p.2)))}
 
-/-- **Theorem (`REV-M1` Closed — Complete `FH-01` Torsion-Free `S_3` Global Obstruction):**
+/-- **Theorem (Complete `FH-01` Torsion-Free `S_3` Global Obstruction):**
 Strengthens `fh01_torsion_free_s3_global_obstruction` with explicit formal conjuncts for:
 1. Genuine metric space (zero diagonal, strict positivity `a ≠ b → 0 < fh01Dist a b`, symmetry, triangle inequality),
 2. Exact faithful `S_3` group actions (`ρ³ = id`, `τ² = id`, `τ ∘ ρ ∘ τ = ρ²`, non-abelian `ρ ∘ τ ≠ τ ∘ ρ`) on both `Fin 8` and `Fin 6`,
@@ -318,7 +317,7 @@ theorem fh01_torsion_free_s3_global_obstruction_complete :
 
 end FH01Complete
 
-/-! ## Section 3 (`REV-M2`): 8-Vertex `G_{R5}` RT Min-Cut, Ray 9 Match, `HEC ⊆ SAC`, and Full `SAC_7`/`HEC_7` Extremality -/
+/-! ## Section 3: 8-Vertex `G_{R5}` RT Min-Cut, Ray 9 Match, `HEC ⊆ SAC`, and Full `SAC_7`/`HEC_7` Extremality -/
 
 section R5GraphAndHEC7
 
@@ -567,7 +566,7 @@ private lemma eval_eq_lift_proj (S : Finset (Fin 8) → ℚ)
     _ = S (insert 3 (insert 5 (lift5to7 (proj7to5 X)))) := by rw [hset]
     _ = S (lift5to7 (proj7to5 X)) := by rw [hdec3, hdec5]
 
-/-- **Theorem (`REV-M2` Closed — Full 7-Party Extremality of `G_{R5}` in `SAC_7 ⊇ QEC_7 ⊇ HEC_7`):**
+/-- **Theorem (Full 7-Party Extremality of `G_{R5}` in `SAC_7 ⊇ QEC_7 ⊇ HEC_7`):**
 Connects the concrete 8-vertex RT graph `r5Graph7` (`G_{R5}^{(7)}`) directly to full 7-party
 extremality:
 1. `(fun X => (r5Graph7.entropy X : ℚ))` belongs to `SAC_7` (via `graph_entropy_satisfies_purified_sa`)
@@ -649,7 +648,7 @@ theorem r5_extreme_in_rt_graphs7 {t1 b1 t2 b2 : ℕ}
   intro X
   exact_mod_cast hsum X
 
-/-- **Exact Saturation of `F_7` by `r5Graph7` (`{F_7 = 0}`, `LHS = RHS = 102`, closes `REV-M1` abstract gap):**
+/-- **Exact Saturation of `F_7` by `r5Graph7` (`{F_7 = 0}`, `LHS = RHS = 102`):**
 Kernel-verified proof that the 8-vertex, 2-bulk-vertex RT graph `r5Graph7` saturates the 7-party
 superbalanced facet `F_7` identically (`∑ α_i S(L_i) = ∑ β_j S(R_j) = 102`). -/
 theorem r5Graph7_saturates_f7 :
@@ -658,7 +657,7 @@ theorem r5Graph7_saturates_f7 :
     (∑ i : Fin 20, F7.alpha i * r5Graph7.entropy (F7.L i)) = 102 := by
   decide
 
-/-! ### Continuous `ℝ` / `NNReal` Extension (`SAC_7(ℝ)` & `RTGraph` `HEC_7` Extremality — closes `REV-M2` completely) -/
+/-! ### Continuous `ℝ` / `NNReal` Extension (`SAC_7(ℝ)` & `RTGraph` `HEC_7` Extremality) -/
 
 /-- Purified subadditivity cone `SAC_m(ℝ)` over `ℝ` (containing continuous `QEC_m` and `HEC_m`). -/
 def SatisfiesPurifiedSAReal {m : ℕ} (S : Finset (Fin m) → ℝ) : Prop :=
@@ -955,7 +954,7 @@ private lemma eval_eq_lift_proj_real (S : Finset (Fin 8) → ℝ)
     _ = S (insert 3 (insert 5 (lift5to7 (proj7to5 X)))) := by rw [hset]
     _ = S (lift5to7 (proj7to5 X)) := by rw [hdec3, hdec5]
 
-/-- **Continuous Real Cone Extremality (`SAC_7(ℝ) ⊇ QEC_7(ℝ) ⊇ HEC_7(ℝ)` — closes `REV-M2` over `ℝ`):**
+/-- **Continuous Real Cone Extremality (`SAC_7(ℝ) ⊇ QEC_7(ℝ) ⊇ HEC_7(ℝ)`):**
 Any continuous real decomposition `S1 + S2 = r5RTGraph7.entropy` in `SAC_7(ℝ)` is strictly
 proportional across all `2^8 = 256` subsets of `Fin 8`. -/
 theorem r5_extreme_in_sac7_real (S1 S2 : Finset (Fin 8) → ℝ)

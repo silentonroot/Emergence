@@ -13,7 +13,7 @@ public import Mathlib.Tactic.FinCases
 namespace Emergence.Reconstruction
 
 /-!
-# EI-059: soundness of the lattice-closure rule and of SA terminal-edge elimination (cycle 15)
+# EI-059: soundness of the lattice-closure rule and of SA terminal-edge elimination
 
 Self-contained (Mathlib only). Namespace `EI059Closure`. Abstract: no target data.
 

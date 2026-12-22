@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Refutation of `C-R3-A`: `Mod2Balanced`, `R = 3`, `d_aff = 1` HEI with Exact Spectrum `⟨2, 3⟩` (`Emergence.R3Tri3Obstruction`)
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261210-P37` Rank 1 (`Q_tri3`):
+The inequality `Q_tri3`:
 
 An explicit unit-weight (`a ≡ 1`, `b' ≡ 1`), injective, `Mod2Balanced`, 13-colour (12-party +
 purifier), `L = 16`, `R = 3` holographic entropy inequality `Q_tri3` demonstrating that

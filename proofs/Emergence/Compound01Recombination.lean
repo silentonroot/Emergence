@@ -26,7 +26,7 @@ Direction A–E), formally verified in Lean 4.36 strictly within `{propext, Clas
    exact `Q_4` rank-1 Pin-Quota survival witness (`(1/2)^4` satisfies all 16 rounded quotas), and
    `CMP-12` (`Q_3 × C_m` purifier-glued abstract weighted-cube family with unrestricted spectrum
    `{k ≥ 2}` and `C_m`-equivariant spectrum `mℕ+` for all `m ≥ 2`).
-5. **Section 5 (Delta R1, Independently Verified by Gamma):** Exact Hadamard `ℓ₁(ℤ³) ≅ ℓ_∞(ℤ⁴)`
+5. **Section 5:** Exact Hadamard `ℓ₁(ℤ³) ≅ ℓ_∞(ℤ⁴)`
    isometry and Delta's parity-matched 17-vertex abstract `D_3` coupled-parity obstruction
    (every 1-vertex pin neighborhood is `k=1` SAT, global `k=1` is UNSAT, `k=2` SAT).
 6. **Section 6 (Round 3):** Sound monotone deflationary closure confluence on partial orders
@@ -1032,8 +1032,7 @@ theorem cmp12_q3_times_cm_unbounded_symmetry_gap (m : ℕ) (hm : 2 ≤ m) :
 
 end QRAndCMP12
 
-/-! ## Section 5: Delta's Hadamard `D_3` Isometry & 17-Vertex Parity-Matched Obstruction
-(Independently Verified by Specialist Gamma; Delta Recused) -/
+/-! ## Section 5: Delta's Hadamard `D_3` Isometry & 17-Vertex Parity-Matched Obstruction -/
 
 section DeltaHadamardD3
 

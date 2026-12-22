@@ -274,7 +274,7 @@ theorem nonunique : Realizes 3 S (ptw 3 a) ∧ Realizes 3 S (ptw 3 b) ∧
 end Ray10NU
 
 namespace Ray19NU
-/-- Ray 19 (HC2019 Table 3 row 19, `|G| = 2`, `κ_bip = 4` certified in EI-P-023), in `splits` order.
+/-- Ray 19 (HC2019 Table 3 row 19, `|G| = 2`, `κ_bip = 4`), in `splits` order.
 Discovered via the Phase XIV Symmetry Dichotomy (`Aut(w0) -> Stab(S)` non-surjective under
 `σ = [2, 3, 0, 1, 5, 4]`, plus positive-dimensional chamber). -/
 def S : List ℕ := [3, 3, 3, 3, 3, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 9, 5, 7, 9, 7, 9, 9, 9, 7, 6,
@@ -309,7 +309,7 @@ theorem nonunique : Realizes 4 S (ptw 4 a) ∧ Realizes 4 S (ptw 4 b) ∧
 end Ray19NU
 
 namespace Ray12NU
-/-- Ray 12 (HC2019 Table 3 row 12, `|G| = 48`, `κ_bip = 5` certified in EI-P-023), in `splits` order.
+/-- Ray 12 (HC2019 Table 3 row 12, `|G| = 48`, `κ_bip = 5`), in `splits` order.
 Discovered via the Phase XIV Symmetry Dichotomy (`Aut(w0) -> Stab(S)` non-surjective under
 terminal swap `4 ↔ 5`, despite `w0` being a rigid 0-dimensional Stiemke point). -/
 def S : List ℕ := [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 2, 3, 3, 2, 3, 2, 3, 2, 2,

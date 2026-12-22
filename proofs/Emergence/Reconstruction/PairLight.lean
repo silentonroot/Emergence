@@ -24,8 +24,7 @@ interior vertex (legs `s`) and terminal edges given by a symmetric table `l`, on
   one-vertex realization: move weight t from both legs to the edge a–b.
 * `unique_in_chamber'` re-derives `OneVertex.unique_in_chamber` from T1.
 
-Proof developed by a delegated agent (Q1-A) and adversarially audited
-(`logs/phase2/q1-statement-audit.txt`). Literature: the five-terminal formulas are
+Literature: the five-terminal formulas are
 Chaudhuri et al. (1997) Thm 3; general-n uniqueness was not found stated (targeted search). -/
 -- The imported proof uses lemma names that this Mathlib deprecates; lints only, not soundness.
 set_option linter.deprecated false

@@ -9,9 +9,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Balanced Geodesic Support, Overlap Law, and Superbalanced `R ≤ 3` Rigidity (`Emergence.SuperbalancedR3Rigidity`)
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261210-P37` Rank 2 (with all red-team
-corrections enforced: NO spurious extra `b'_j` factor in geodesic support, explicit `GraphValid` /
-`RealCert` hypothesis, explicit sharpness controls):
+Contents:
 
 1. **Balanced Geodesic Support & Inclusion Capacity (`balanced_geodesic_support_counts`,
    `balanced_geodesic_support_real`, `balanced_inclusion_capacity_counts`,

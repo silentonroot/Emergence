@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Global `R = 3` Contraction Obstruction (`Q_dom`), Hadamard–`A₃` Lift, `R = 4` Companion, and Lossless Reynolds Orbit-Flatness (`Emergence.R3GlobalObstruction`)
 
-Machine-checked Lean 4 formalization of Captain Wave `CW-20261210-P36` Rank 1 and the lossless
+Lean 4 formalization of the main construction and the lossless
 Reynolds Orbit-Flatness soundness bridge from Rank 2:
 
 1. **Hadamard–`A₃` Isometric Parity Lift (`hadamardA3`, `hadamardA3_sum_zero`,
