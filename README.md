@@ -41,7 +41,7 @@ $F_7$.
 ## Contraction maps for $F_7$ at every large scale
 
 `F7Cert.all_scales_from_967008` states that $F_7$ has an integer contraction map on the whole cube
-$\{0,1\}^{20}$ at **every scale $n \ge 967{,}008$**. There are no hypotheses.
+$\lbrace 0,1\rbrace^{20}$ at **every scale $n \ge 967{,}008$**. There are no hypotheses.
 `F7Cert.common_divisor_eq_one` states that the scales with such a map have no common divisor
 above 1. This contrasts with symmetric maps for $F_7$, whose scales must be divisible by 2, 3 or 6
 depending on the symmetry (see the table below).
@@ -72,7 +72,7 @@ Where a summary and the Lean statement disagree, the Lean statement is authorita
 | Integer scales from validity | An inequality is valid on all RT graphs iff it has an integer count-map certificate at some positive scale (via Farkas duality; compare Grimaldi–Headrick–Hubeny–Shteyner 2026 on real contraction maps) | `Emergence.DirectFarkasCompleteness.graphValid_iff_exists_pos_countsCert` |
 | Semigroups as spectra | For any finite list of generators $g_i \ge 2$, which may share a common factor, an explicit valid, superbalanced inequality $\widehat Q$ has full-cube spectrum exactly the submonoid $\langle g_1,\dots,g_r\rangle$ of $\mathbb N$; for example $\langle 2,3\rangle$. The constructions are MMI-implied, not facets. | `Emergence.UniversalSemigroupSpectrum.{qHat_full_spectrum, qHat_valid, qHat_superbalanced, qHat_2_3_spectrum}` |
 | Symmetry forces divisibility for $F_7$ | Every $C_3$-equivariant certificate has $3 \mid k$; every $S_3$-equivariant one has $6 \mid k$; every $\mathbb Z_2$-equivariant one has $2 \mid k$ | `Emergence.F7.{three_dvd_of_equivariant, six_dvd_of_equivariant}`, `Emergence.Phase49Backlog.f7_two_dvd_of_z2_equivariant` |
-| Lemma: coprime period transfer | If a symmetry of order $h$ maps scales $k \mapsto hk$, forces $h \mid m$, and $\gcd(h,q)=1$, then the equivariant period is $q_H = h\,q$. Applied to $F_7$, assuming a scale-4 certificate as a hypothesis. | `Emergence.Phase51ArithmeticCompletion.{coprime_subgroup_period_transfer, f7_c3_period_eq_three_mul}` |
+| Lemma: coprime period transfer | If a symmetry of order $h$ maps scales $k \mapsto hk$, forces $h \mid m$, and $\gcd(h,q)=1$, then the equivariant period is $q_H = h \cdot q$. Applied to $F_7$, assuming a scale-4 certificate as a hypothesis. | `Emergence.Phase51ArithmeticCompletion.{coprime_subgroup_period_transfer, f7_c3_period_eq_three_mul}` |
 | Lemma: span-lattice period identity | An explicit zero-height shift identifies the period of the active-direction cone, together with a 3-dimensional counterexample showing that lattice compatibility is needed | `Emergence.Phase52IntegralLifting.{lattice_inter_span_eq_diff, lattice_incompat_counterexample}` |
 | Single-bit criterion | On the weighted Boolean cube, membership in the active-direction cone is equivalent to explicit inequalities on single-bit edges | `Emergence.Consolidation01Closures.c3_active_dir_iff_single_bit_edges`, `…f7_c3_single_bit_active_height_end_to_end` |
 | $S_3$ lifting obstruction | An 8-point $S_3$-metric example has compatible $C_2$ and $C_3$ equivariant certificates but no scale-1 integer map | `Emergence.Consolidation01Closures.fh01_torsion_free_s3_global_obstruction_complete` |

@@ -8,7 +8,7 @@ theorem F7Cert.all_scales_from_967008 (n : Nat) (hn : 967008 ≤ n) : Nonempty (
 ```
 
 `FullAt n` is the type of contraction maps for $F_7$ at scale $n$ on the whole cube. Such a map $f$
-assigns 24 nonnegative integers to each word $x \in \{0,1\}^{20}$ and satisfies:
+assigns 24 nonnegative integers to each word $x \in \lbrace 0,1\rbrace^{20}$ and satisfies:
 
 - **Pins:** at the word of each of the 7 parties and the purifier, $f$ takes $n$ times the output
   vector prescribed by the inequality.
