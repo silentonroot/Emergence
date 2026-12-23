@@ -30,7 +30,8 @@ def beta : Fin 24 → Nat := ![3,2,3,2,3,2,2,2,2,3,3,3,3,3,3,1,1,1,3,1,1,1,4,2]
 
 abbrev Full : X → Prop := fun _ => True
 
-/-- The open question of Hippeläinen, remark after Theorem 5.7: is `kmin (F7) = 1`? -/
+/-- F7 has a full-cube contraction map with its printed coefficients. Hippeläinen (2026, remark after Theorem 5.7) left this
+open. It holds: `F7Cert.scale_1`, generated and checked by `f7-certificates/verify.sh`. -/
 abbrev UnscaledFullCube : Prop := Nonempty (Cert L R alpha beta Full 1)
 
 theorem alpha_sum : ∑ i, alpha i = 39 := by decide

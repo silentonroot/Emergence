@@ -22,11 +22,14 @@ run_cmd do
   if checked == 0 then throwError "no project declarations audited"
   logInfo m!"Audited {checked} declarations in the imported Emergence and F7Cert modules."
 
-example : ∀ n : Nat, 967008 ≤ n → Nonempty (Emergence.Counts.Cert Emergence.F7.L Emergence.F7.R
-    Emergence.F7.alpha Emergence.F7.beta Emergence.F7.Full n) := F7Cert.all_scales_from_967008
+/- The main statement, written out: the F7 table, every word of the cube, scale one. -/
+example : Nonempty (Emergence.Counts.Cert Emergence.F7.L Emergence.F7.R Emergence.F7.alpha
+    Emergence.F7.beta (fun _ => True) 1) := F7Cert.scale_1
 
-#print axioms F7Cert.scale_4
-#print axioms F7Cert.scale_894
-#print axioms F7Cert.scale_966117
-#print axioms F7Cert.all_scales_from_967008
-#print axioms F7Cert.common_divisor_eq_one
+example : Emergence.F7.UnscaledFullCube := F7Cert.scale_1
+
+#print axioms F7Cert.scale_1
+#print axioms F7Cert.every_scale
+#print axioms F7Cert.least_positive_scale
+#print axioms F7Cert.scale_1_on
+#print axioms F7Cert.equivariant_spectra

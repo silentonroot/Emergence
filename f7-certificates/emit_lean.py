@@ -349,6 +349,7 @@ def emit_full(arr: np.ndarray, ns: str, height: int, bits: int, B: int, S_bits: 
 
 
 def main() -> None:
+    shutil.rmtree(PROOFS / "F7Cert", ignore_errors=True)  # generated files only, also from older versions
     for name in sys.argv[1:] or maps.INDEX:
         values, info = maps.load(name)
         emit_full(values, f"Scale{info['scale']}", info["scale"], bits=info["bits"],

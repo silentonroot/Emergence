@@ -25,6 +25,9 @@ public import Emergence.F7PackedSample
 public import Emergence.F7PackedTail
 public import Emergence.F7Spectrum
 public import Emergence.MonotoneRounding
+public import Emergence.FoldingNormalForm
+public import Emergence.CrossingWidth
+public import Emergence.ExtensionFailure
 public import Emergence.OmegaStage8Slack
 public import Emergence.OmegaStage8Progression
 public import Emergence.OmegaStage8Native

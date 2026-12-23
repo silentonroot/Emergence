@@ -14,7 +14,7 @@ $F_7$.
 ## Read this first: what this repository does and does not claim
 
 - **Every proof is checked by the Lean kernel.** `proofs/Audit.lean` prints the axioms used by
-  1,214 named declarations ([DECLARATIONS.md](DECLARATIONS.md)). Only the standard ones are
+  1,250 named declarations ([DECLARATIONS.md](DECLARATIONS.md)). Only the standard ones are
   allowed: `propext`, `Classical.choice`, `Quot.sound`. The library has no `sorry`, no custom
   axioms and no `native_decide`. `proofs/verify.sh` also replays every module through Lean's
   independent kernel checker (`LeanChecker`). `proofs/test-audit.sh` checks that the audit
@@ -27,40 +27,63 @@ $F_7$.
   posted separately.
 - **The main library assumes no external data.** Where a theorem in `proofs/Emergence/` needs a
   large computed certificate, such as a full-cube map for $F_7$, it takes that certificate as an
-  explicit hypothesis. The maps that discharge those hypotheses for $F_7$ are in
-  [`f7-certificates/`](f7-certificates/README.md), with a script that turns them into Lean
-  modules and checks them.
+  explicit hypothesis. A map for $F_7$ is in [`f7-certificates/`](f7-certificates/README.md), with
+  a script that turns it into Lean modules and checks them.
 - **AI assistance.** This work was done with substantial help from AI assistants. The author is
   responsible for its content. That is why every claim here is required to pass the Lean kernel.
+- **Older conditional results about $F_7$.** Several modules (`Phase51…` to `Phase57…`, `Compound01…`)
+  contain statements about $F_7$ that were proved before the scale-one map was known. They are correct as
+  stated, but some of their premises, for example that every scale is a multiple of 4, are now known to
+  be false for the unrestricted problem.
 - **Module names** such as `Phase52…`, `Consolidation01…` and `Compound01…` record the order in
   which the work was done, not its mathematical content. The `OmegaStage*` modules come from an
   earlier exploratory line of work. They contain general lemmas in algebra, linear programming
   and combinatorics, are included because other modules import them, and make no physical
   claims.
 
-## Contraction maps for $F_7$ at every large scale
+## A scale-one contraction map for $F_7$
 
-`F7Cert.all_scales_from_967008` states that $F_7$ has an integer contraction map on the whole cube
-$\lbrace 0,1\rbrace^{20}$ at **every scale $n \ge 967{,}008$**. There are no hypotheses.
-`F7Cert.common_divisor_eq_one` states that the scales with such a map have no common divisor
-above 1. This contrasts with symmetric maps for $F_7$, whose scales must be divisible by 2, 3 or 6
-depending on the symmetry (see the table below).
+`F7Cert.scale_1` states that $F_7$ has an integer contraction map with its **printed coefficients** on
+the whole cube $\lbrace 0,1\rbrace^{20}$. There are no hypotheses. So every scale has such a map
+(`F7Cert.every_scale`), and the least positive scale is 1 (`F7Cert.least_positive_scale`).
 
-The proof uses explicit maps at scales 4, 894 and 966,117. Sums of maps give every other scale in
-the range. Existence at scale 4 is not new here: the construction is from the Zenodo record
-[10.5281/zenodo.24752793](https://doi.org/10.5281/zenodo.24752793), reimplemented for this
-repository.
+What was known before: $F_7$ is a valid inequality and has a scale-one map on its realizable words, which
+are 11,046 of the $2^{20}$ words. Both are due to Hippeläinen (2026), who stated the full-cube case as open.
+On the full cube, the smallest scale we found in the literature is 4
+([10.5281/zenodo.24752793](https://doi.org/10.5281/zenodo.24752793)). So validity of $F_7$ is not new here.
+This repository adds the scale-one map on the full cube.
 
-**Still open:** the least positive scale of a full-cube map (it is 1, 2, 3 or 4), in particular
-whether scale 1 is possible, and the exact point from which every scale works. The bound 967,008
-is what these three maps give. Nothing here suggests that it is sharp.
-
-The Lean source for these maps is about 360 MB, so it is generated rather than stored. To check it:
+The map is a table with $2^{20}$ rows, not a formula, and we have no explanation for it. The Lean source
+for it is about 47 MB, so it is generated rather than stored. To check it:
 
 ```bash
 cd proofs && lake exe cache get && cd ..
 ./f7-certificates/verify.sh
 ```
+
+## When does a map on realizable words extend to the full cube?
+
+Only some words of the cube can occur in a graph. A map on these *realizable* words already proves the
+inequality. Does it always come with a map on the full cube at the same scale?
+
+- **Yes, if no three right-hand regions cross pairwise** and the inequality is balanced modulo two (or
+  the scale is even). This holds for any number of parties and terms and for all weights
+  (`Emergence.CrossingWidth.cert_iff_full`). Two regions cross if they overlap and neither contains the
+  other. In this class the required values at the parties decide everything: a map exists as soon as they
+  are compatible (`scale_one_of_crossing_width_two`). The general extension property holds exactly under
+  the crossing condition (`extension_iff_noFreeTriple`). The class is small, and $F_7$ is not in it.
+- **No in general.** A valid inequality with left weights 1, 2, 1, 1, 1 and three right-hand terms has a
+  scale-one map on its realizable words and none on the full cube
+  (`Emergence.ExtensionFailure.same_scale_extension_fails`). The example is Proposition 5.1 of
+  [10.5281/zenodo.24752793](https://doi.org/10.5281/zenodo.24752793), proved here again. A second example
+  with a fourth term shows that even parity does not help
+  (`same_scale_extension_fails_parity_balanced`).
+- **Open for balanced inequalities**, such as $F_7$. An inequality is balanced if every party has the same
+  total coefficient on both sides. Neither example is balanced.
+
+The positive part follows quickly from known results on median graphs (see the survey of Bandelt and Chepoi,
+and Chandgotia, Pak and Tassy). Its condition is the one in the locking theorem of Karzanov and Lomonosov,
+which Headrick, Held and Herman applied to holographic inequalities. We make no priority claim.
 
 ## Selected results
 
@@ -71,6 +94,9 @@ Where a summary and the Lean statement disagree, the Lean statement is authorita
 |---|---|---|
 | Integer scales from validity | An inequality is valid on all RT graphs iff it has an integer count-map certificate at some positive scale (via Farkas duality; compare Grimaldi–Headrick–Hubeny–Shteyner 2026 on real contraction maps) | `Emergence.DirectFarkasCompleteness.graphValid_iff_exists_pos_countsCert` |
 | Semigroups as spectra | For any finite list of generators $g_i \ge 2$, which may share a common factor, an explicit valid, superbalanced inequality $\widehat Q$ has full-cube spectrum exactly the submonoid $\langle g_1,\dots,g_r\rangle$ of $\mathbb N$; for example $\langle 2,3\rangle$. The constructions are MMI-implied, not facets. | `Emergence.UniversalSemigroupSpectrum.{qHat_full_spectrum, qHat_valid, qHat_superbalanced, qHat_2_3_spectrum}` |
+| Folding normal form | Every certificate can be changed so that disjoint outputs are never both positive, and a positive output forces every strictly larger output to its maximum. If the inequality is balanced modulo two, the total parity can also be made even at every word. | `Emergence.FoldingNormalForm.{exists_cert_iff_exists_normal, exists_cert_iff_exists_normal_even}` |
+| Extension without three crossing outputs | If no three outputs cross pairwise, a partial map in normal form with matching parity, given on any set of words, extends to the full cube at the same scale and keeps every given value | `Emergence.CrossingWidth.{partial_extension, full_cert_of_pinLipschitz, cert_iff_full}` |
+| Extension can fail | Valid inequalities with a scale-one map on realizable words and none on the full cube | `Emergence.ExtensionFailure.{same_scale_extension_fails, same_scale_extension_fails_parity_balanced}` |
 | Symmetry forces divisibility for $F_7$ | Every $C_3$-equivariant certificate has $3 \mid k$; every $S_3$-equivariant one has $6 \mid k$; every $\mathbb Z_2$-equivariant one has $2 \mid k$ | `Emergence.F7.{three_dvd_of_equivariant, six_dvd_of_equivariant}`, `Emergence.Phase49Backlog.f7_two_dvd_of_z2_equivariant` |
 | Lemma: coprime period transfer | If a symmetry of order $h$ maps scales $k \mapsto hk$, forces $h \mid m$, and $\gcd(h,q)=1$, then the equivariant period is $q_H = h \cdot q$. Applied to $F_7$, assuming a scale-4 certificate as a hypothesis. | `Emergence.Phase51ArithmeticCompletion.{coprime_subgroup_period_transfer, f7_c3_period_eq_three_mul}` |
 | Lemma: span-lattice period identity | An explicit zero-height shift identifies the period of the active-direction cone, together with a 3-dimensional counterexample showing that lattice compatibility is needed | `Emergence.Phase52IntegralLifting.{lattice_inter_span_eq_diff, lattice_incompat_counterexample}` |
@@ -98,11 +124,11 @@ lake build            # build the library
 ./test-audit.sh       # check that the audit rejects a planted axiom and a planted sorry
 ```
 
-On 3 CPU cores, the first build took 51 minutes and the replay 27 minutes. The axiom audit takes
-less than a minute. Peak memory was about 17 GB.
+On 3 CPU cores, a first build takes about 50 minutes and the replay, two modules at a time, 40 minutes. The
+axiom audit takes less than a minute. Peak memory was about 17 GB with three replays at a time and 12 GB with two.
 Set `EMERGENCE_REPLAY_JOBS` to change how many replays run in parallel.
 
-The $F_7$ maps at scales 4, 894 and 966,117 are checked separately, by `f7-certificates/verify.sh`.
+The $F_7$ map is checked separately, by `f7-certificates/verify.sh`.
 
 ## Sources
 
@@ -113,7 +139,10 @@ The $F_7$ maps at scales 4, 894 and 966,117 are checked separately, by `f7-certi
 - S. Hernández-Cuenca, V. E. Hubeny, F. Jia, *Holographic entropy inequalities and multipartite entanglement*, JHEP 08 (2024) 238, arXiv:2309.06296. Its ancillary file `HEIvectors.txt` is the six-party list used above.
 - G. Grimaldi, M. Headrick, V. E. Hubeny, P. Shteyner, *Real contraction maps and holographic entropy inequalities*, arXiv:2612.19239 (2026).
 - A. Hippeläinen, *Holographic entropy inequalities without unscaled contraction proofs*, hexagonmath.org 2611.00252v1 (2026). This is the source of the $F_7$ inequality encoded in `Emergence.F7Table`. It is an unrefereed preprint, used as a source of definitions and of the tables listed in [NOTICE](NOTICE).
-- Anonymous, *Extending contraction proofs of holographic entropy inequalities*, Zenodo (2026), doi:10.5281/zenodo.24752793. This is the source of the scale-4 construction for $F_7$. It is unrefereed.
+- Anonymous, *Extending contraction proofs of holographic entropy inequalities*, Zenodo (2026), doi:10.5281/zenodo.24752793. This is the source of the first extension example above and of the earlier bound for $F_7$. It is unrefereed and AI-assisted.
+- H.-J. Bandelt, V. Chepoi, *Metric graph theory and geometry: a survey*, Contemp. Math. 453 (2008) 49–86.
+- N. Chandgotia, I. Pak, M. Tassy, *Kirszbraun-type theorems for graphs*, J. Combin. Theory Ser. B 137 (2019) 10–24, arXiv:1710.11007.
+- M. Headrick, J. Held, J. Herman, *Crossing versus locking: bit threads and continuum multiflows*, arXiv:2008.03197. It uses the condition of Karzanov and Lomonosov for right-hand sides of holographic inequalities.
 
 ## Citing
 

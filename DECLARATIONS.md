@@ -1,6 +1,6 @@
 # Audited declarations
 
-`proofs/Audit.lean` runs `#print axioms` on each of the **1214** declarations below. `verify.sh` fails if any of them depends on an axiom outside `propext`, `Classical.choice`, `Quot.sound`. The list is grouped by namespace, which usually matches the module. It is generated from `Audit.lean`; do not edit it by hand.
+`proofs/Audit.lean` runs `#print axioms` on each of the **1250** declarations below. `verify.sh` fails if any of them depends on an axiom outside `propext`, `Classical.choice`, `Quot.sound`. The list is grouped by namespace, which usually matches the module. It is generated from `Audit.lean`; do not edit it by hand.
 
 ## `(other)` (1)
 
@@ -213,6 +213,27 @@
 - `Emergence.Counts.ViolatingPairs.cover_iff_contracts`
 - `Emergence.Counts.patch_extension_iff`
 
+## `Emergence.CrossingWidth` (18)
+
+- `Emergence.CrossingWidth.exists_step`
+- `Emergence.CrossingWidth.foldRow_med`
+- `Emergence.CrossingWidth.exists_common_step`
+- `Emergence.CrossingWidth.exists_common_of_no_triangle`
+- `Emergence.CrossingWidth.descent`
+- `Emergence.CrossingWidth.descent_of_noFreePair`
+- `Emergence.CrossingWidth.exists_common_row`
+- `Emergence.CrossingWidth.partial_extension`
+- `Emergence.CrossingWidth.partial_extension_of_noFreePair`
+- `Emergence.CrossingWidth.full_cert_of_pinLipschitz`
+- `Emergence.CrossingWidth.full_cert_of_noFreePair`
+- `Emergence.CrossingWidth.cert_iff_full`
+- `Emergence.CrossingWidth.cert_iff_full_of_noFreePair`
+- `Emergence.CrossingWidth.normal_even_cert_extends`
+- `Emergence.CrossingWidth.scale_one_of_crossing_width_two`
+- `Emergence.CrossingWidth.noFreeTriple_of_card_le_two`
+- `Emergence.CrossingWidth.not_extensionProperty`
+- `Emergence.CrossingWidth.extension_iff_noFreeTriple`
+
 ## `Emergence.DirectFarkasCompleteness` (9)
 
 - `Emergence.DirectFarkasCompleteness.real_contracts_of_hypercube_edges`
@@ -300,6 +321,19 @@
 - `Emergence.ExactBinaryFusion.switchTerm_delta_flip`
 - `Emergence.ExactBinaryFusion.switchEnergy_eval_eq`
 - `Emergence.ExactBinaryFusion.switchEnergy_all_submodular_of_balanced`
+
+## `Emergence.ExtensionFailure` (10)
+
+- `Emergence.ExtensionFailure.realizableCert4`
+- `Emergence.ExtensionFailure.no_full_cert3`
+- `Emergence.ExtensionFailure.no_full_cert4`
+- `Emergence.ExtensionFailure.fullCert4`
+- `Emergence.ExtensionFailure.parity_balanced`
+- `Emergence.ExtensionFailure.outputs_cross`
+- `Emergence.ExtensionFailure.same_scale_extension_fails`
+- `Emergence.ExtensionFailure.same_scale_extension_fails_parity_balanced`
+- `Emergence.ExtensionFailure.six_rows_no_integer_choice`
+- `Emergence.ExtensionFailure.six_rows_half_integer_choice`
 
 ## `Emergence.ExtensionTheory` (9)
 
@@ -463,6 +497,17 @@
 - `Emergence.F7Spectrum.conductor_iff`
 - `Emergence.F7Spectrum.minimum_spec`
 - `Emergence.F7Spectrum.eventual_subgroups`
+
+## `Emergence.FoldingNormalForm` (8)
+
+- `Emergence.FoldingNormalForm.cancelCert`
+- `Emergence.FoldingNormalForm.fillCert`
+- `Emergence.FoldingNormalForm.cancelCert_potential_lt`
+- `Emergence.FoldingNormalForm.fillCert_potential_lt`
+- `Emergence.FoldingNormalForm.exists_normal`
+- `Emergence.FoldingNormalForm.exists_normal_even`
+- `Emergence.FoldingNormalForm.exists_cert_iff_exists_normal`
+- `Emergence.FoldingNormalForm.exists_cert_iff_exists_normal_even`
 
 ## `Emergence.Fractional` (4)
 

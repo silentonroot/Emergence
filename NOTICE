@@ -9,10 +9,10 @@ Third-party data
 proofs/Emergence/B7Table.lean is generated from a table published by
 Antti Hippeläinen at
 https://github.com/ahippelainen/unscaled-contraction-public. The map
-f7-certificates/maps/scale4.xz was computed from another table in the same
-collection, which gives F7 on its realizable words. The other two maps
-were computed starting from maps of that kind. The collection is
-distributed under the following license.
+f7-certificates/maps/scale1.xz was found by a computer search. Its
+starting values came from earlier maps that were computed from another
+table in the same collection, which gives F7 on its realizable words.
+The collection is distributed under the following license.
 
 MIT License
 
@@ -36,5 +36,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The method used to compute scale4.xz follows the Zenodo record
+The method used for some of those earlier maps follows the Zenodo record
 10.5281/zenodo.24752793, released under CC0 1.0.
